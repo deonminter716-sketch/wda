@@ -1,0 +1,1087 @@
+ocal v1 = game:GetService('Players')
+
+local vu2 = game:GetService('TweenService')
+
+game:GetService('RunService')
+
+game:GetService('UserInputService')
+
+local vu3 = game:GetService('HttpService')
+
+local vu4 = v1.LocalPlayer
+
+local vu5 = Instance.new('ScreenGui')
+
+vu5.Name = 'AdminAbusePanel'
+
+vu5.Parent = vu4:WaitForChild('PlayerGui')
+
+vu5.ResetOnSpawn = false
+
+local v6 = Instance.new('Frame')
+
+v6.Size = UDim2.new(0, 300, 0, 420)
+
+v6.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+v6.AnchorPoint = Vector2.new(0.5, 0.5)
+
+v6.BackgroundColor3 = Color3.fromRGB(24, 24, 24)
+
+v6.BorderSizePixel = 0
+
+v6.Active = true
+
+v6.Draggable = true
+
+v6.Parent = vu5
+
+Instance.new('UICorner', v6).CornerRadius = UDim.new(0, 14)
+
+local v7 = Instance.new('UIStroke', v6)
+
+v7.Thickness = 1
+
+v7.Transparency = 0.9
+
+local v8 = Instance.new('Frame', v6)
+
+v8.Size = UDim2.new(1, 0, 0, 56)
+
+v8.BackgroundTransparency = 1
+
+local v9 = Instance.new('TextLabel', v8)
+
+v9.Size = UDim2.new(1, - 24, 1, 0)
+
+v9.Position = UDim2.new(0, 45, 0, 0)
+
+v9.BackgroundTransparency = 1
+
+v9.Font = Enum.Font.GothamBold
+
+v9.Text = 'Admin Abuse Helper'
+
+v9.TextSize = 22
+
+v9.TextColor3 = Color3.fromRGB(240, 240, 240)
+
+v9.TextXAlignment = Enum.TextXAlignment.Left
+
+v9.TextYAlignment = Enum.TextYAlignment.Center
+
+local v10 = Instance.new('TextButton', v8)
+
+v10.Size = UDim2.new(0, 28, 0, 28)
+
+v10.Position = UDim2.new(1, - 36, 0.5, - 14)
+
+v10.BackgroundColor3 = Color3.fromRGB(48, 48, 48)
+
+v10.Font = Enum.Font.GothamBold
+
+v10.Text = 'X'
+
+v10.TextSize = 20
+
+v10.TextColor3 = Color3.fromRGB(240, 240, 240)
+
+v10.AutoButtonColor = false
+
+Instance.new('UICorner', v10).CornerRadius = UDim.new(0, 8)
+
+local v11 = Instance.new('UIStroke', v10)
+
+v11.Thickness = 1
+
+v11.Transparency = 0.9
+
+local vu12 = Instance.new('ScrollingFrame', v6)
+
+vu12.Size = UDim2.new(1, - 24, 1, - 80)
+
+vu12.Position = UDim2.new(0, 12, 0, 64)
+
+vu12.BackgroundTransparency = 1
+
+vu12.ScrollBarThickness = 8
+
+vu12.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+local vu13 = Instance.new('UIListLayout', vu12)
+
+vu13.Padding = UDim.new(0, 12)
+
+vu13.SortOrder = Enum.SortOrder.LayoutOrder
+
+vu13.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local function v30(p14)
+
+    local v15 = Instance.new('Frame')
+
+    v15.Size = UDim2.new(0.95, 0, 0, 66)
+
+    v15.BackgroundTransparency = 1
+
+    v15.Parent = vu12
+
+    local v16 = Instance.new('Frame', v15)
+
+    v16.Size = UDim2.new(1, 0, 1, 0)
+
+    v16.BackgroundColor3 = Color3.fromRGB(33, 33, 33)
+
+    v16.BorderSizePixel = 0
+
+    Instance.new('UICorner', v16).CornerRadius = UDim.new(0, 12)
+
+    local v17 = Instance.new('UIStroke', v16)
+
+    v17.Thickness = 1
+
+    v17.Transparency = 0.9
+
+    local vu18 = Instance.new('Frame', v16)
+
+    vu18.Size = UDim2.new(0, 46, 0, 46)
+
+    vu18.Position = UDim2.new(0, 10, 0.5, - 23)
+
+    vu18.BackgroundColor3 = Color3.fromRGB(46, 46, 46)
+
+    Instance.new('UICorner', vu18).CornerRadius = UDim.new(0, 10)
+
+    local v19 = Instance.new('TextLabel', vu18)
+
+    v19.Size = UDim2.new(1, 0, 1, 0)
+
+    v19.BackgroundTransparency = 1
+
+    v19.Font = Enum.Font.GothamBold
+
+    v19.Text = string.sub(p14, 1, 1)
+
+    v19.TextColor3 = Color3.fromRGB(220, 220, 220)
+
+    v19.TextSize = 18
+
+    v19.TextYAlignment = Enum.TextYAlignment.Center
+
+    local v20 = Instance.new('TextLabel', v16)
+
+    v20.Size = UDim2.new(0.58, 0, 1, 0)
+
+    v20.Position = UDim2.new(0, 66, 0, 0)
+
+    v20.BackgroundTransparency = 1
+
+    v20.Font = Enum.Font.GothamSemibold
+
+    v20.Text = p14
+
+    v20.TextSize = 16
+
+    v20.TextColor3 = Color3.fromRGB(240, 240, 240)
+
+    v20.TextXAlignment = Enum.TextXAlignment.Left
+
+    v20.TextYAlignment = Enum.TextYAlignment.Center
+
+    local vu21 = Instance.new('Frame', v16)
+
+    vu21.Size = UDim2.new(0, 84, 0, 36)
+
+    vu21.Position = UDim2.new(1, - 100, 0.5, - 18)
+
+    vu21.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+
+    vu21.BorderSizePixel = 0
+
+    Instance.new('UICorner', vu21).CornerRadius = UDim.new(0, 18)
+
+    local v22 = Instance.new('UIStroke', vu21)
+
+    v22.Thickness = 1
+
+    v22.Transparency = 0.9
+
+    local vu23 = Instance.new('Frame', vu21)
+
+    vu23.Size = UDim2.new(0, 28, 0, 28)
+
+    vu23.Position = UDim2.new(0, 6, 0, 4)
+
+    vu23.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+
+    vu23.BorderSizePixel = 0
+
+    Instance.new('UICorner', vu23).CornerRadius = UDim.new(0, 14)
+
+    local v24 = Instance.new('TextButton', v16)
+
+    v24.Size = UDim2.new(1, 0, 1, 0)
+
+    v24.Position = UDim2.new(0, 0, 0, 0)
+
+    v24.BackgroundTransparency = 1
+
+    v24.Text = ''
+
+    v24.AutoButtonColor = false
+
+    local vu25 = false
+
+    local vu26 = Instance.new('BindableEvent')
+
+    local function vu28(p27)
+
+        vu25 = p27 and true or false
+
+        if vu25 then
+
+            vu2:Create(vu23, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+
+                Position = UDim2.new(1, - 34, 0, 4),
+
+            }):Play()
+
+            vu2:Create(vu21, TweenInfo.new(0.22), {
+
+                BackgroundColor3 = Color3.fromRGB(45, 135, 255),
+
+            }):Play()
+
+            vu2:Create(vu18, TweenInfo.new(0.22), {
+
+                BackgroundColor3 = Color3.fromRGB(38, 120, 255),
+
+            }):Play()
+
+        else
+
+            vu2:Create(vu23, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+
+                Position = UDim2.new(0, 6, 0, 4),
+
+            }):Play()
+
+            vu2:Create(vu21, TweenInfo.new(0.22), {
+
+                BackgroundColor3 = Color3.fromRGB(58, 58, 58),
+
+            }):Play()
+
+            vu2:Create(vu18, TweenInfo.new(0.22), {
+
+                BackgroundColor3 = Color3.fromRGB(46, 46, 46),
+
+            }):Play()
+
+        end
+
+        vu26:Fire(vu25)
+
+    end
+
+    v24.MouseButton1Click:Connect(function()
+
+        vu28(not vu25)
+
+    end)
+
+    return {
+
+        Holder = v15,
+
+        Tile = v16,
+
+        Touch = v24,
+
+        GetState = function()
+
+            return vu25
+
+        end,
+
+        SetState = function(p29)
+
+            vu28(p29)
+
+        end,
+
+        Changed = vu26.Event,
+
+    }
+
+end
+
+local v31, v32, v33 = ipairs({
+
+    'Anchor',
+
+    'Auto Buy',
+
+})
+
+local vu34 = vu12
+
+local vu35 = {}
+
+while true do
+
+    local v36
+
+    v33, v36 = v31(v32, v33)
+
+    if v33 == nil then
+
+        break
+
+    end
+
+    local v37 = v30(v36)
+
+    v37.Holder.LayoutOrder = v33
+
+    vu35[v36] = v37
+
+end
+
+vu13:GetPropertyChangedSignal('AbsoluteContentSize'):Connect(function()
+
+    vu34.CanvasSize = UDim2.new(0, 0, 0, vu13.AbsoluteContentSize.Y + 8)
+
+end)
+
+v10.MouseButton1Click:Connect(function()
+
+    vu5:Destroy()
+
+end)
+
+local vu38 = 'StealMenuSettings.json'
+
+local function vu39()
+
+    return type(writefile) == 'function' and type(readfile) == 'function' and true or type(syn) == 'table' and (type(syn.write_file) == 'function' and type(syn.read_file) == 'function')
+
+end
+
+local function vu42(p40, p41)
+
+    if type(writefile) == 'function' then
+
+        writefile(p40, p41)
+
+        return true
+
+    end
+
+    if type(syn) ~= 'table' or type(syn.write_file) ~= 'function' then
+
+        return false
+
+    end
+
+    syn.write_file(p40, p41)
+
+    return true
+
+end
+
+local function vu44(p43)
+
+    if type(readfile) ~= 'function' then
+
+        if type(syn) ~= 'table' or type(syn.read_file) ~= 'function' then
+
+            return nil
+
+        else
+
+            return syn.read_file(p43)
+
+        end
+
+    else
+
+        return readfile(p43)
+
+    end
+
+end
+
+local function _(pu45)
+
+    local v46, vu47 = pcall(function()
+
+        return vu3:JSONEncode(pu45)
+
+    end)
+
+    if not v46 then
+
+        return false
+
+    end
+
+    if not vu39() then
+
+        return false
+
+    end
+
+    pcall(function()
+
+        vu42(vu38, vu47)
+
+    end)
+
+    return true
+
+end
+
+local function vu52()
+
+    if vu39() then
+
+        local v48, vu49 = pcall(function()
+
+            return vu44(vu38)
+
+        end)
+
+        if v48 and vu49 then
+
+            local v50, v51 = pcall(function()
+
+                return vu3:JSONDecode(vu49)
+
+            end)
+
+            if v50 then
+
+                return v51
+
+            else
+
+                return nil
+
+            end
+
+        else
+
+            return nil
+
+        end
+
+    else
+
+        return nil
+
+    end
+
+end
+
+local function _()
+
+    local v53, v54, v55 = pairs(vu35)
+
+    local v56 = {}
+
+    while true do
+
+        local vu57
+
+        v55, vu57 = v53(v54, v55)
+
+        if v55 == nil then
+
+            break
+
+        end
+
+        if v55 ~= 'Desync' and v55 ~= 'Floor Steal' then
+
+            local v58, v59 = pcall(function()
+
+                return vu57.GetState()
+
+            end)
+
+            if v58 then
+
+                v56[v55] = v59
+
+            end
+
+        end
+
+    end
+
+    return v56
+
+end
+
+local function vu66(p60)
+
+    if type(p60) == 'table' then
+
+        local v61, v62, v63 = pairs(p60)
+
+        while true do
+
+            local vu64
+
+            v63, vu64 = v61(v62, v63)
+
+            if v63 == nil then
+
+                break
+
+            end
+
+            if v63 ~= 'Desync' and v63 ~= 'Floor Steal' then
+
+                local vu65 = vu35[v63]
+
+                if vu65 and type(vu65.SetState) == 'function' then
+
+                    pcall(function()
+
+                        vu65.SetState(vu64)
+
+                    end)
+
+                end
+
+            end
+
+        end
+
+    end
+
+end
+
+(function()
+
+    local v67, v68, v69 = pairs(vu35)
+
+    while true do
+
+        local vu70
+
+        v69, vu70 = v67(v68, v69)
+
+        if v69 == nil then
+
+            break
+
+        end
+
+        if v69 ~= 'Desync' and (v69 ~= 'Floor Steal' and type(vu70.SetState) == 'function') then
+
+            pcall(function()
+
+                vu70.SetState(false)
+
+            end)
+
+        end
+
+    end
+
+    local v71 = vu52()
+
+    if v71 and type(v71) == 'table' then
+
+        vu66(v71)
+
+    else
+
+        local v72, v73, v74 = pairs(vu35)
+
+        local v75 = {}
+
+        while true do
+
+            local v76, _ = v72(v73, v74)
+
+            if v76 == nil then
+
+                break
+
+            end
+
+            v74 = v76
+
+            if v76 ~= 'Desync' and v76 ~= 'Floor Steal' then
+
+                local v77 = vu4:GetAttribute('StealTools_' .. v76)
+
+                if v77 ~= nil then
+
+                    v75[v76] = v77
+
+                end
+
+            end
+
+        end
+
+        vu66(v75)
+
+    end
+
+end)()
+
+if vu35.Anchor then
+
+    local vu78 = game:GetService('Players').LocalPlayer
+
+    if not vu78.Character then
+
+        vu78.CharacterAdded:Wait()
+
+    end
+
+    local function vu85(p79)
+
+        local v80 = vu78.Character or vu78.CharacterAdded:Wait()
+
+        local v81, v82, v83 = pairs(v80:GetDescendants())
+
+        while true do
+
+            local v84
+
+            v83, v84 = v81(v82, v83)
+
+            if v83 == nil then
+
+                break
+
+            end
+
+            if v84:IsA('BasePart') then
+
+                v84.Anchored = p79
+
+            end
+
+        end
+
+    end
+
+    vu35.Anchor.Changed:Connect(function(p86)
+
+        vu85(p86)
+
+    end)
+
+    if vu35.Anchor:GetState() then
+
+        vu85(true)
+
+    end
+
+    vu78.CharacterAdded:Connect(function()
+
+        task.wait(0.5)
+
+        if vu35.Anchor:GetState() then
+
+            vu85(true)
+
+        end
+
+    end)
+
+end
+
+if vu35['Auto Buy'] then
+
+    local v87 = game:GetService('Players')
+
+    local vu88 = game:GetService('RunService')
+
+    local vu89 = game:GetService('Workspace')
+
+    local vu90 = v87.LocalPlayer
+
+    local vu91 = {}
+
+    local vu92 = false
+
+    local vu93 = nil
+
+    local vu94 = nil
+
+    local function vu99(p95)
+
+        if not (p95 and p95:IsA('ProximityPrompt')) then
+
+            return false
+
+        end
+
+        local v96 = p95.Parent
+
+        if not v96 or v96.Name ~= 'PromptAttachment' then
+
+            return false
+
+        end
+
+        local v97 = v96.Parent
+
+        if not v97 or v97.Name ~= 'Part' then
+
+            return false
+
+        end
+
+        local v98 = v97.Parent
+
+        return v98 and v98:IsA('Model') and true or false
+
+    end
+
+    local function vu101(p100)
+
+        if p100 and p100.Parent then
+
+            if p100.Parent:IsA('Attachment') and (p100.Parent.Name == 'PromptAttachment' and (p100.Parent.Parent and p100.Parent.Parent.Name == 'Part')) then
+
+                return p100.Parent.Parent.Position
+
+            elseif p100.Parent:IsA('BasePart') then
+
+                return p100.Parent.Position
+
+            elseif p100.Parent:IsA('Model') and p100.Parent.PrimaryPart then
+
+                return p100.Parent.PrimaryPart.Position
+
+            else
+
+                return nil
+
+            end
+
+        else
+
+            return nil
+
+        end
+
+    end
+
+    local function vu105(p102)
+
+        local v103 = vu101(p102)
+
+        if not v103 then
+
+            return false
+
+        end
+
+        local _, v104 = workspace.CurrentCamera:WorldToViewportPoint(v103)
+
+        return v104
+
+    end
+
+    local function vu111(pu106)
+
+        local v107, v108, v109 = pairs({
+
+            Enum.UserInputType.Keyboard,
+
+            Enum.UserInputType.MouseButton1,
+
+            Enum.UserInputType.Touch,
+
+        })
+
+        while true do
+
+            local vu110
+
+            v109, vu110 = v107(v108, v109)
+
+            if v109 == nil then
+
+                break
+
+            end
+
+            pcall(function()
+
+                pu106:InputHoldBegin(vu110)
+
+            end)
+
+        end
+
+    end
+
+    local function vu117(pu112)
+
+        local v113, v114, v115 = pairs({
+
+            Enum.UserInputType.Keyboard,
+
+            Enum.UserInputType.MouseButton1,
+
+            Enum.UserInputType.Touch,
+
+        })
+
+        while true do
+
+            local vu116
+
+            v115, vu116 = v113(v114, v115)
+
+            if v115 == nil then
+
+                break
+
+            end
+
+            pcall(function()
+
+                pu112:InputHoldEnd(vu116)
+
+            end)
+
+        end
+
+    end
+
+    local function vu119(p118)
+
+        if vu99(p118) and not vu91[p118] then
+
+            vu91[p118] = true
+
+        end
+
+    end
+
+    local function vu121(p120)
+
+        vu119(p120)
+
+    end
+
+    local function vu133()
+
+        if not vu92 then
+
+            vu92 = true
+
+            local v122 = vu89
+
+            local v123, v124, v125 = pairs(v122:GetDescendants())
+
+            while true do
+
+                local v126
+
+                v125, v126 = v123(v124, v125)
+
+                if v125 == nil then
+
+                    break
+
+                end
+
+                vu119(v126)
+
+            end
+
+            if vu94 then
+
+                vu94:Disconnect()
+
+                vu94 = nil
+
+            end
+
+            vu94 = vu89.DescendantAdded:Connect(vu121)
+
+            if vu93 then
+
+                vu93:Disconnect()
+
+                vu93 = nil
+
+            end
+
+            vu93 = vu88.RenderStepped:Connect(function()
+
+                local v127 = vu90.Character
+
+                if v127 then
+
+                    v127 = v127:FindFirstChild('HumanoidRootPart')
+
+                end
+
+                if v127 then
+
+                    local v128, v129, v130 = pairs(vu91)
+
+                    while true do
+
+                        local v131
+
+                        v130, v131 = v128(v129, v130)
+
+                        if v130 == nil then
+
+                            break
+
+                        end
+
+                        if v130 and (v130.Parent and vu99(v130)) then
+
+                            local v132 = vu101(v130)
+
+                            if v132 then
+
+                                if (v127.Position - v132).Magnitude > 15 or not vu105(v130) then
+
+                                    vu117(v130)
+
+                                else
+
+                                    vu111(v130)
+
+                                end
+
+                            else
+
+                                vu91[v130] = nil
+
+                            end
+
+                        else
+
+                            vu91[v130] = nil
+
+                        end
+
+                    end
+
+                end
+
+            end)
+
+        end
+
+    end
+
+    local function vu138()
+
+        if vu92 then
+
+            vu92 = false
+
+            if vu93 then
+
+                vu93:Disconnect()
+
+                vu93 = nil
+
+            end
+
+            if vu94 then
+
+                vu94:Disconnect()
+
+                vu94 = nil
+
+            end
+
+            local v134, v135, v136 = pairs(vu91)
+
+            while true do
+
+                local v137
+
+                v136, v137 = v134(v135, v136)
+
+                if v136 == nil then
+
+                    break
+
+                end
+
+                vu117(v136)
+
+            end
+
+            vu91 = {}
+
+        end
+
+    end
+
+    vu35['Auto Buy'].Changed:Connect(function(p139)
+
+        if p139 then
+
+            vu133()
+
+        else
+
+            vu138()
+
+        end
+
+    end)
+
+    local v140, v141 = pcall(function()
+
+        return vu35['Auto Buy']:GetState()
+
+    end)
+
+    if v140 and v141 then
+
+        vu133()
+
+    end
+
+    vu90.CharacterRemoving:Connect(function()
+
+        local v142, v143, v144 = pairs(vu91)
+
+        while true do
+
+            local v145
+
+            v144, v145 = v142(v143, v144)
+
+            if v144 == nil then
+
+                break
+
+            end
+
+            vu117(v144)
+
+        end
+
+        vu91 = {}
+
+    end)
+
+end
+
+return vu35
